@@ -3,6 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { PortfolioProvider } from "@/context/PortfolioContext";
+import Navigation from "@/components/Layout/Navigation";
+import Footer from "@/components/Layout/Footer";
+import ScrollToTop from "@/components/Layout/ScrollToTop";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,13 +21,14 @@ export const metadata: Metadata = {
     template: "%s | Gabriel Ehuwa",
   },
   description:
-    "Passionate fullstack developer from Lagos, Nigeria. Founder of NexRate, specializing in React, Next.js, Node.js, and modern web technologies.",
+    "Passionate fullstack developer from Lagos, Nigeria. Founder of NexRate, specializing in React, Next.js, Node.js, Go, and modern web technologies.",
   keywords: [
     "Gabriel Ehuwa",
     "Fullstack Developer",
     "React Developer",
     "Next.js",
     "Node.js",
+    "Go Developer",
     "Lagos Nigeria",
     "NexRate",
   ],
@@ -40,13 +44,13 @@ export const metadata: Metadata = {
     title: "Gabriel Ehuwa - Fullstack Developer",
     description:
       "Passionate fullstack developer from Lagos, Nigeria. Founder of NexRate.",
-    url: "https://gabrielehuwa.com", // Replace with your actual domain
+    url: "https://leogabson.github.io", // Real github page base
     siteName: "Gabriel Ehuwa Portfolio",
     images: [
       {
-        url: "/images/profile/gabriel-headshot.jpg", // Add your image
+        url: "/images/profile/gabriel-headshot.jpg",
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: "Gabriel Ehuwa - Fullstack Developer",
       },
     ],
@@ -58,7 +62,7 @@ export const metadata: Metadata = {
     title: "Gabriel Ehuwa - Fullstack Developer",
     description:
       "Passionate fullstack developer from Lagos, Nigeria. Founder of NexRate.",
-    images: ["/images/profile/gabriel-headshot.jpg"], // Add your image
+    images: ["/images/profile/gabriel-headshot.jpg"],
   },
   robots: {
     index: true,
@@ -71,15 +75,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code", // Add when you set up Google Search Console
-  },
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
   },
-  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({
@@ -89,11 +87,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${inter.className} antialiased min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 transition-colors duration-300`}>
         <ThemeProvider>
-          <PortfolioProvider>{children}</PortfolioProvider>
+          <PortfolioProvider>
+            <Navigation />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <ScrollToTop />
+          </PortfolioProvider>
         </ThemeProvider>
       </body>
     </html>
   );
 }
+

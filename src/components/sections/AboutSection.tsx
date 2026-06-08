@@ -4,6 +4,7 @@ import FadeInView from "@/components/animations/FadeInView";
 import { usePortfolioContext } from "@/context/PortfolioContext";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function AboutSection() {
   const { personal } = usePortfolioContext();
@@ -23,11 +24,16 @@ export default function AboutSection() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Profile Picture */}
           <div className="flex justify-center">
-            <img
-              src="/images/profile/gabriel-headshot.jpg"
-              alt="Gabriel Ehuwa"
-              className="w-64 h-64 object-cover rounded-2xl shadow-lg border-4 border-blue-600"
-            />
+            <div className="relative w-64 h-64 shadow-lg rounded-2xl overflow-hidden border-4 border-blue-600">
+              <Image
+                src="/images/profile/gabriel-headshot.jpg"
+                alt="Gabriel Ehuwa"
+                fill
+                sizes="(max-width: 768px) 100vw, 256px"
+                className="object-cover"
+                priority
+              />
+            </div>
           </div>
 
           {/* Bio */}
@@ -44,7 +50,7 @@ export default function AboutSection() {
                 with clean code and smooth user experiences.
               </p>
               <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                I’ve worked with tools like Next.js, TypeScript, Node.js, and
+                I’ve worked with tools like Next.js, TypeScript, Node.js, Go, and
                 cloud services to build everything from startups to
                 production-grade apps. I’m also the{" "}
                 <span className="font-semibold">Founder of NexRate</span>, a
@@ -78,7 +84,7 @@ export default function AboutSection() {
               size="lg"
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
-              <Link href="#contact">Let's Connect</Link>
+              <Link href="#contact">Let&apos;s Connect</Link>
             </Button>
           </div>
         </div>
@@ -86,3 +92,4 @@ export default function AboutSection() {
     </section>
   );
 }
+

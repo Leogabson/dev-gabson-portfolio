@@ -6,6 +6,7 @@ import SlideInView from "@/components/animations/SlideInView";
 import TypingAnimation from "@/components/animations/TypingAnimation";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function HeroSection() {
   const { personal } = usePortfolioContext();
@@ -50,21 +51,26 @@ export default function HeroSection() {
           size="lg"
           className="bg-blue-600 hover:bg-blue-700 text-white"
         >
-          <Link href="#project">View Projects</Link>
+          <Link href="#projects">View Projects</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href={personal.resume}>Download Resume</Link>
         </Button>
       </div>
 
-      {/* Floating Profile Image (Optional later when you add photo) */}
+      {/* Floating Profile Image */}
       <div className="absolute bottom-6 right-6 hidden md:block">
-        <img
-          src="/images/profile/gabriel-avatar.png"
-          alt="Gabriel Avatar"
-          className="w-24 h-24 rounded-full border-4 border-blue-600 shadow-lg"
-        />
+        <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-blue-600 shadow-lg">
+          <Image
+            src="/images/profile/gabriel-headshot.jpg"
+            alt="Gabriel Headshot"
+            fill
+            sizes="96px"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );
 }
+

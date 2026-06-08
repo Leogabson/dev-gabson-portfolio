@@ -2,6 +2,7 @@
 
 import FadeInView from "@/components/animations/FadeInView";
 import { usePortfolioContext } from "@/context/PortfolioContext";
+import Image from "next/image";
 
 export default function TestimonialsSection() {
   const { testimonials } = usePortfolioContext();
@@ -24,14 +25,18 @@ export default function TestimonialsSection() {
             <FadeInView key={index}>
               <div className="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition flex flex-col">
                 <p className="text-gray-700 dark:text-gray-300 italic mb-4">
-                  "{t.feedback}"
+                  &ldquo;{t.feedback}&rdquo;
                 </p>
                 <div className="flex items-center gap-3 mt-auto">
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-blue-600"
-                  />
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-blue-600">
+                    <Image
+                      src={t.image}
+                      alt={t.name}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="text-left">
                     <h4 className="font-semibold text-gray-800 dark:text-gray-200">
                       {t.name}
@@ -49,3 +54,4 @@ export default function TestimonialsSection() {
     </section>
   );
 }
+

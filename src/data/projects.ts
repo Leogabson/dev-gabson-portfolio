@@ -8,41 +8,54 @@ export interface Project {
   github?: string;
 }
 
-export const projects = [
+export const projects: Project[] = [
   {
+    id: "nexrate",
     name: "NexRate Platform",
     description:
-      "A crypto and gift card exchange platform with secure transactions and a smooth dashboard experience.",
-    technologies: ["Next.js", "TypeScript", "Tailwind", "MongoDB"],
+      "A premium crypto and gift card exchange platform supporting secure transactions, live price rates, and a smooth user dashboard.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Node.js"],
     image: "/images/projects/nexrate-dashboard.png",
-    liveDemo: "https://nexrate.vercel.app", // placeholder
-    github: "https://github.com/leogabson/nexrate-landing",
+    liveDemo: "https://nexrate.app",
+    github: "https://github.com/Leogabson/nexrate",
   },
   {
-    name: "E-Commerce Dashboard",
+    id: "task-manager-api",
+    name: "Task-Manager-API",
     description:
-      "Admin dashboard for managing products, orders, and analytics with role-based authentication.",
-    technologies: ["React", "Node.js", "PostgreSQL", "Tailwind"],
-    image: "/images/projects/ecommerce-dashboard.png",
-    github: "https://github.com/leogabson/ecommerce-dashboard",
+      "A secure and robust task manager REST API written in Go, implementing JWT user authentication, task status tracking, and PostgreSQL database integration.",
+    technologies: ["Go", "REST API", "JWT", "PostgreSQL", "Clean Architecture"],
+    image: "/images/projects/task-manager-go.png",
+    github: "https://github.com/Leogabson/Task-Manager-API",
   },
   {
-    name: "Task Manager",
+    id: "remwork",
+    name: "REMWORK Platform",
     description:
-      "A task management app with drag-and-drop Kanban board and real-time updates.",
-    technologies: ["Next.js", "TypeScript", "Supabase"],
-    image: "/images/projects/task-management.png",
-    liveDemo: "https://taskmanager.app",
-    github: "https://github.com/leogabson/task-manager",
+      "A modern remote work platform that aggregates global employment opportunities and filters developers jobs with custom keyword search.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+    image: "/images/projects/remwork-platform.png",
+    github: "https://github.com/Leogabson/REMWORK",
   },
   {
-    name: "Weather App",
+    id: "solvigil",
+    name: "solvigil Scanner",
     description:
-      "Weather forecast application with geolocation and dynamic background visuals.",
-    technologies: ["React", "API Integration", "Tailwind"],
-    image: "/images/projects/weather-app.png",
-    github: "https://github.com/leogabson/weather-app",
+      "An automated CLI tool and security scanner that audits Solidity smart contracts for potential security vulnerabilities and exploits.",
+    technologies: ["TypeScript", "Solidity", "Node.js", "AST Parsing"],
+    image: "/images/projects/solvigil-scanner.png",
+    github: "https://github.com/Leogabson/solvigil",
+  },
+  {
+    id: "crypto-tracker",
+    name: "Crypto-Portfolio-Tracker",
+    description:
+      "A client-side portfolio tracker providing real-time crypto price feeds, asset allocation charts, and historical performance tracking using the Coingecko API.",
+    technologies: ["JavaScript", "Tailwind CSS", "CoinGecko API", "Chart.js"],
+    image: "/images/projects/crypto-tracker.png",
+    github: "https://github.com/Leogabson/Crypto-Portfolio-Tracker",
   },
 ];
 
 export default projects;
+

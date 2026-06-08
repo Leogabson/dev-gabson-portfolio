@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { ExternalLink, Github } from "lucide-react"
+import Image from "next/image"
 
 interface Project {
   name: string
@@ -16,15 +17,19 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <div
       className={cn(
-        "flex flex-col bg-gray-50 dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition overflow-hidden"
+        "flex flex-col bg-gray-50 dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition overflow-hidden h-full border border-gray-100 dark:border-gray-700"
       )}
     >
       {/* Project Image */}
-      <img
-        src={project.image}
-        alt={project.name}
-        className="h-48 w-full object-cover"
-      />
+      <div className="relative h-48 w-full">
+        <Image
+          src={project.image}
+          alt={project.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 hover:scale-105"
+        />
+      </div>
 
       {/* Project Details */}
       <div className="flex flex-col flex-1 p-6">
@@ -40,7 +45,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.technologies.map((tech, i) => (
             <span
               key={i}
-              className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300"
+              className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-100/50 dark:border-blue-900/30"
             >
               {tech}
             </span>
@@ -54,9 +59,9 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+              className="flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
             >
-              <Github className="w-4 h-4 mr-1" /> Code
+              <Github className="w-4 h-4 mr-1.5" /> Code
             </a>
           )}
           {project.liveDemo && (
@@ -64,9 +69,9 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.liveDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+              className="flex items-center text-sm text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
             >
-              <ExternalLink className="w-4 h-4 mr-1" /> Live
+              <ExternalLink className="w-4 h-4 mr-1.5" /> Live
             </a>
           )}
         </div>
@@ -74,3 +79,4 @@ export default function ProjectCard({ project }: { project: Project }) {
     </div>
   )
 }
+

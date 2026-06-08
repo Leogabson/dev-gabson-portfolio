@@ -36,8 +36,8 @@ export function useContactForm() {
 
       setSuccess(true);
       setForm({ name: "", email: "", message: "" }); // reset form
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
     }
